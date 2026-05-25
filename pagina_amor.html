@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti — Con Todo Mi Amor</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a0a0a;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: #f5e6d8;
+  }
+
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 20%, #3d0f0f 0%, #1a0a0a 50%, #0d0505 100%);
+    z-index: 0;
+  }
+
+  .petals-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -30px;
+    font-size: 18px;
+    opacity: 0;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-30px) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+  }
+
+  .ornament {
+    font-size: 1.1rem;
+    color: #c9926a;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    opacity: 0.8;
+  }
+
+  .heart-big {
+    font-size: 4rem;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    display: block;
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 0 20px rgba(180,40,40,0.6));
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.12); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.08); }
+    70% { transform: scale(1); }
+  }
+
+  .title-main {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    color: #f5e6d8;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 40px rgba(201,146,106,0.3);
+  }
+
+  .title-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    font-style: italic;
+    color: #c9926a;
+    letter-spacing: 0.25em;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem auto;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #c9926a, transparent);
+  }
+
+  .divider span {
+    color: #c9926a;
+    font-size: 1rem;
+  }
+
+  .message-card {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #c9926a;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+  }
+
+  .quote-block {
+    background: rgba(201,146,106,0.06);
+    border: 1px solid rgba(201,146,106,0.2);
+    border-radius: 2px;
+    padding: 2.5rem 2.5rem 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    color: #c9926a;
+    position: absolute;
+    top: -0.8rem;
+    left: 1.5rem;
+    opacity: 0.4;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    line-height: 1.9;
+    color: #f0dfd0;
+    font-style: italic;
+    font-weight: 300;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 3rem 0;
+  }
+
+  .reason-item {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    border: 1px solid rgba(201,146,106,0.15);
+    border-radius: 2px;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .reason-item:hover {
+    border-color: rgba(201,146,106,0.4);
+    background: rgba(201,146,106,0.05);
+  }
+
+  .reason-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .reason-text {
+    font-size: 0.9rem;
+    color: #d4b898;
+    font-style: italic;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ===================== POEMA ===================== */
+  .poem-section {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    text-align: center;
+  }
+
+  .poem-block {
+    background: rgba(201,146,106,0.04);
+    border-left: 2px solid rgba(201,146,106,0.4);
+    border-right: 2px solid rgba(201,146,106,0.4);
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+
+  .poem-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: #c9926a;
+    margin-bottom: 1.5rem;
+  }
+
+  .poem-stanza {
+    margin-bottom: 1.5rem;
+  }
+
+  .poem-line {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 2;
+    font-style: italic;
+    font-weight: 300;
+    color: #f0dfd0;
+    display: block;
+  }
+
+  /* ===================== CANCIÓN ===================== */
+  .song-section {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 2rem 2rem 3rem;
+    text-align: center;
+  }
+
+  .song-player {
+    background: rgba(201,146,106,0.06);
+    border: 1px solid rgba(201,146,106,0.25);
+    border-radius: 4px;
+    padding: 2rem;
+  }
+
+  .song-title-display {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.8rem;
+    color: #c9926a;
+    margin-bottom: 0.3rem;
+  }
+
+  .song-artist {
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: #8a6a52;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .vinyl {
+    font-size: 4rem;
+    display: block;
+    margin: 0 auto 1.5rem;
+    animation: spin 4s linear infinite paused;
+  }
+
+  .vinyl.playing {
+    animation-play-state: running;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  audio {
+    width: 100%;
+    margin-top: 1rem;
+    accent-color: #c9926a;
+  }
+
+  .song-note {
+    font-size: 0.8rem;
+    color: #6a4a38;
+    font-style: italic;
+    margin-top: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ===================== CIERRE ===================== */
+  .closing {
+    text-align: center;
+    padding: 3rem 2rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .closing-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(2rem, 6vw, 3.2rem);
+    color: #c9926a;
+    margin-bottom: 0.5rem;
+  }
+
+  .closing-name {
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    color: #8a6a52;
+    text-transform: uppercase;
+  }
+
+  .hearts-row {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 1.5rem 0;
+    font-size: 1rem;
+    opacity: 0.6;
+  }
+
+  .fade-in {
+    animation: fadeInUp 1s ease both;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .delay-1 { animation-delay: 0.3s; }
+  .delay-2 { animation-delay: 0.6s; }
+  .delay-3 { animation-delay: 0.9s; }
+  .delay-4 { animation-delay: 1.2s; }
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"></div>
+<div class="petals-container" id="petals"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="ornament fade-in">Con todo mi amor</div>
+  <span class="heart-big fade-in delay-1">❤️</span>
+  <h1 class="title-main fade-in delay-2">Para Ti</h1>
+  <p class="title-sub fade-in delay-3">un regalo del alma, escrito con el corazón</p>
+  <div class="divider fade-in delay-4">
+    <div class="divider-line"></div>
+    <span>✦</span>
+    <div class="divider-line"></div>
+  </div>
+</div>
+
+<!-- MENSAJE -->
+<div class="message-card">
+  <p class="section-label" style="text-align:center;">— mi mensaje para ti —</p>
+  <div class="quote-block fade-in">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">
+      Desde el primer momento que estuviste en mi vida, todo cobró un sentido nuevo.
+      No existe palabra que alcance para describirte, ni poema que te haga justicia.
+      Solo sé que cada día a tu lado es el mejor día de mi vida, y que quisiera
+      vivir todos mis instantes contigo.
+    </p>
+  </div>
+
+  <div class="divider" style="margin: 2.5rem auto;">
+    <div class="divider-line"></div>
+    <span style="color:#c9926a; font-size:0.9rem;">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="section-label" style="text-align:center;">— razones para amarte —</p>
+  <div class="reasons-grid">
+    <div class="reason-item">
+      <span class="reason-icon">🌹</span>
+      <p class="reason-text">Tu sonrisa que ilumina cualquier cuarto oscuro</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-icon">✨</span>
+      <p class="reason-text">La forma en que me miras y me haces sentir único/a</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-icon">🕯️</span>
+      <p class="reason-text">Tu calor y presencia que me dan paz y refugio</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-icon">🌙</span>
+      <p class="reason-text">Los silencios juntos que valen más que mil palabras</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-icon">💫</span>
+      <p class="reason-text">Tu alma, que es la más bonita que he conocido</p>
+    </div>
+    <div class="reason-item">
+      <span class="reason-icon">🫀</span>
+      <p class="reason-text">Que con solo estar cerca, todo se siente completo</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== POEMA ===== -->
+<div class="poem-section">
+  <div class="divider" style="margin: 0 auto 2.5rem; max-width: 300px;">
+    <div class="divider-line"></div>
+    <span style="color:#c9926a; font-size:0.9rem;">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="section-label">— un poema para ti —</p>
+
+  <div class="poem-block">
+    <p class="poem-title">Para mi niña chiquita</p>
+
+    <div class="poem-stanza">
+      <span class="poem-line">Quiero que sepas que aun con todos los problemas</span>
+      <span class="poem-line">y momentos difíciles que estamos pasando,</span>
+      <span class="poem-line">sigues siendo la persona más importante para mí</span>
+      <span class="poem-line">y por eso me cuesta tanto imaginar una vida</span>
+      <span class="poem-line">donde ya no estemos juntos.</span>
+    </div>
+
+    <div class="poem-stanza">
+      <span class="poem-line">Porque contigo aprendí a sentir cosas</span>
+      <span class="poem-line">que nunca había sentido,</span>
+      <span class="poem-line">y aunque a veces parezca que todo se está rompiendo</span>
+      <span class="poem-line">yo todavía tengo esperanza</span>
+      <span class="poem-line">de que podamos arreglarlo juntos,</span>
+      <span class="poem-line">poco a poco, sin orgullo, sin alejarnos,</span>
+      <span class="poem-line">aprendiendo de todo lo que nos hizo daño.</span>
+    </div>
+
+    <div class="poem-stanza">
+      <span class="poem-line">Porque no quiero que lo nuestro termine</span>
+      <span class="poem-line">convirtiéndose en un recuerdo triste</span>
+      <span class="poem-line">cuando todavía siento tanto amor por ti.</span>
+      <span class="poem-line">Yo todavía quiero crecer contigo,</span>
+      <span class="poem-line">sanar contigo,</span>
+      <span class="poem-line">y demostrarte que aun después de las caídas</span>
+      <span class="poem-line">podemos encontrar la manera de volver a estar bien.</span>
+    </div>
+
+    <div class="poem-stanza">
+      <span class="poem-line">Porque aún te amo,</span>
+      <span class="poem-line">y sinceramente no quiero rendirme contigo.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CANCIÓN ===== -->
+<div class="song-section">
+  <div class="divider" style="margin: 0 auto 2.5rem; max-width: 300px;">
+    <div class="divider-line"></div>
+    <span style="color:#c9926a; font-size:0.9rem;">✦</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="section-label">— nuestra canción —</p>
+
+  <div class="song-player">
+    <span class="vinyl" id="vinyl">🎵</span>
+    <p class="song-title-display" id="song-title">Nuestra Canción</p>
+    <p class="song-artist" id="song-artist">♪ escúchala con el corazón ♪</p>
+
+    <div style="margin-top: 1.2rem; border-radius: 12px; overflow: hidden;">
+      <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/7kWFRZdedr2gtfE8JDumVZ?utm_source=generator&theme=0" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- CIERRE -->
+<div class="closing">
+  <div class="divider" style="margin: 0 auto 2.5rem; max-width: 300px;">
+    <div class="divider-line"></div>
+    <span style="color:#c9926a; font-size:0.9rem;">✦</span>
+    <div class="divider-line"></div>
+  </div>
+  <p class="closing-script">Te amo, siempre.</p>
+  <div class="hearts-row">
+    <span>❤️</span><span>🌹</span><span>❤️</span><span>🌹</span><span>❤️</span>
+  </div>
+  <p class="closing-name">Tuyo/a para siempre</p>
+</div>
+
+<script>
+  // Pétalos animados
+  const petalEmojis = ['🌹', '🌷', '❤️', '✿'];
+  const container = document.getElementById('petals');
+
+  function createPetal() {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = petalEmojis[Math.floor(Math.random() * petalEmojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    const duration = 6 + Math.random() * 8;
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = Math.random() * 6 + 's';
+    p.style.fontSize = (12 + Math.random() * 14) + 'px';
+    container.appendChild(p);
+    setTimeout(() => p.remove(), (duration + 6) * 1000);
+  }
+
+  for (let i = 0; i < 18; i++) createPetal();
+  setInterval(createPetal, 1200);
+
+  // Vinilo animado con el audio
+  const audio = document.getElementById('player');
+  const vinyl = document.getElementById('vinyl');
+
+  audio.addEventListener('play', () => {
+    vinyl.classList.add('playing');
+    vinyl.textContent = '💿';
+  });
+  audio.addEventListener('pause', () => {
+    vinyl.classList.remove('playing');
+  });
+  audio.addEventListener('ended', () => {
+    vinyl.classList.remove('playing');
+    vinyl.textContent = '🎵';
+  });
+</script>
+</body>
+</html>
